@@ -7,7 +7,7 @@ board.v:
 This module is used to get the X and Y positions needed to make up the grid that the pieces are "dropped" into, and uses a finite state machine with four states to do so. It starts in the START state, and waits for a reset switch to be triggered before starting to draw the board in order to prevent posting before the user is ready. It then moves on to the OUTLINE state which, as it's name suggests, creates the outline for the grid. It does this by drawing the outline of the grid by drawing a 70 point by 70 point square starting at the point (35, 15). After finishing the outline, it moves on to the VERT state which renders six vertical lines, spaced apart by 10 points each, dividing the seven columns. Then the horizontal lines are created within the HORI state using similar methods to the VERT state to make the same spacing for the six rows plus the selection row. Once the grid has been completed, the 'done' signal will be set to one indicating the completion.
 
 piece_pos.v:
-
+This module implements another finite state machine
 
 clear.v:
 This module is simply used to clear the screen and make it black while the reset switch is low. It does this by setting every pixel in one row to be black, then proceeds to the next row and does the same, making it's way all the way down the screen.
